@@ -1,7 +1,8 @@
-﻿using ClinicBooking.Application.DTOs.Auth;
+﻿using System.Security.Claims;
+using ClinicBooking.Application.DTOs.Auth;
 using ClinicBooking.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
 
 namespace ClinicBooking.Api.Controllers;
 
@@ -29,6 +30,7 @@ public class AuthController : ControllerBase
             return Conflict(new { message = ex.Message });
         }
     }
+
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
     {
@@ -41,5 +43,18 @@ public class AuthController : ControllerBase
         {
             return Unauthorized(new { message = ex.Message });
         }
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me()
+    {
+        return Ok(new
+        {
+            Id = User.FindFirstValue(ClaimTypes.NameIdentifier),
+            Email = User.FindFirstValue(ClaimTypes.Email),
+            Name = User.FindFirstValue(ClaimTypes.Name),
+            Role = User.FindFirstValue(ClaimTypes.Role)
+        });
     }
 }

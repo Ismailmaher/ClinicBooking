@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
 using ClinicBooking.Application.Interfaces;
 using ClinicBooking.Domain.Entities;
 using Microsoft.Extensions.Configuration;
