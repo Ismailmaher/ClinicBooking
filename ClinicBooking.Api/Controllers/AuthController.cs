@@ -57,4 +57,11 @@ public class AuthController : ControllerBase
             Role = User.FindFirstValue(ClaimTypes.Role)
         });
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet("admin-only")]
+    public IActionResult AdminOnly()
+    {
+        return Ok(new { message = "Welcome, Admin!" });
+    }
 }
